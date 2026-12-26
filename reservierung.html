@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  
+  <title>Reservierung | Taverna Viktoria · Designstudie</title>
+  <link rel="icon" type="image/svg+xml" href="/viktoria-showcase/favicon.svg">
+<meta name="referrer" content="no-referrer">
+  <meta name="description" content="Entdecken Sie die Tischreservierung der Taverna Viktoria in Zehdenick und planen Sie Ihren Besuch direkt an der Havel.">  <script type="module" crossorigin src="/viktoria-showcase/assets/reservierung-CVK3BWuv.js"></script>
+  <link rel="stylesheet" crossorigin href="/viktoria-showcase/assets/reservierung-DY0HTnGp.css">
+  <link rel="stylesheet" crossorigin href="/viktoria-showcase/assets/demo-DiVLiMsm.css">
+</head>
+<body><div class="rg-banner" translate="no"><a href="./impressum.html">Interaktive Demoversion · Unabhängiges Portfolio-Projekt</a></div>
+  <main class="reservation">
+    <section class="scenery" aria-label="Unsere Terrasse">
+      <img src="/viktoria-showcase/images/reservation/terrace-sunset.webp"
+           alt="Terrasse der Taverna Viktoria an der Havel im Abendlicht"
+           fetchpriority="high">
+      <a class="brand" href="index.html">
+        <span>TAVERNA</span>
+        <strong>VIKTORIA</strong>
+        <small>GRIECHISCHES RESTAURANT</small>
+      </a>
+      <div class="scenery-copy">
+        <span class="eyebrow">ZEHDENICK · AN DER HAVEL</span>
+        <p class="scenery-title">Ein Abend.<br>Ein besonderer Moment.</p>
+        <p>Griechische Gastfreundschaft direkt am Wasser.</p>
+      </div>
+    </section>
+
+    <section class="booking">
+      <a class="back-link" href="index.html">⌂ Zur Startseite</a>
+      <div class="booking-inner">
+        <header class="intro">
+          <span class="eyebrow">SIGNATURE RESERVATION</span>
+          <h1>Ihr Tisch an der Havel.</h1>
+          <p>Besondere Momente beginnen hier.</p>
+        </header>
+
+        <ol class="progress" aria-label="Reservierungsschritte">
+          <li aria-current="step"><span>01</span>Ihr Besuch</li>
+          <li><span>02</span>Vorschau</li>
+          <li><span>03</span>Übersicht</li>
+        </ol>
+
+        <form id="reservation-form" autocomplete="off">
+          <section class="step" data-step="0">
+            <h3 tabindex="-1">Planen Sie Ihren Besuch.</h3>
+            <div class="signature-duo">
+<div class="signature-guests">
+<label id="guest-label" for="guests">Anzahl der Gäste</label>
+            <select id="guests" required>
+              <option value="1">1 Person</option>
+              <option value="2" selected>2 Personen</option>
+              <option value="3">3 Personen</option>
+              <option value="4">4 Personen</option>
+              <option value="5">5 Personen</option>
+              <option value="6">6 Personen</option>
+              <option value="7">7 Personen</option>
+              <option value="8">8 Personen</option>
+            </select>
+<div id="guest-selector" class="guest-selector"
+     role="group" aria-labelledby="guest-label" hidden>
+  <div class="guest-counter">
+    <button type="button" class="guest-adjust"
+            data-adjust="-1" aria-label="Ein Gast weniger">
+      <span aria-hidden="true">−</span>
+    </button>
+    <div class="guest-display" aria-live="polite" aria-atomic="true">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <circle cx="9" cy="7" r="3"/>
+        <path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 13a5 5 0 0 1 3 5v2"/>
+      </svg>
+      <strong id="guest-number">02</strong>
+      <span id="guest-unit">Personen</span>
+    </div>
+    <button type="button" class="guest-adjust"
+            data-adjust="1" aria-label="Ein Gast mehr">
+      <span aria-hidden="true">+</span>
+    </button>
+  </div>
+</div>
+</div>
+<div class="signature-time">
+<label for="time">Wunschuhrzeit</label>
+                <input id="time" type="time" required value="18:00">
+<button type="button" id="time-trigger"
+        class="time-trigger"
+        aria-haspopup="dialog" hidden>
+  <span id="time-value">18:00</span>
+  <svg viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.5"
+       aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3 2"/>
+  </svg>
+</button>
+</div>
+</div>
+<div class="signature-date">
+<label id="date-label" for="date">Wunschdatum</label>
+                <input id="date" type="date" required>
+<div id="date-control" class="liquid-date" hidden>
+  <div class="liquid-rail" role="group" aria-labelledby="date-label">
+    <button type="button" id="orbit-prev" aria-label="Vorheriger Tag">&#8249;</button>
+    <div id="orbit-days"></div>
+    <button type="button" id="orbit-next" aria-label="Nächster Tag">&#8250;</button>
+  </div>
+  <div class="liquid-meta">
+    <span id="date-value" aria-live="polite"></span>
+    <button type="button" id="date-trigger" aria-haspopup="dialog">
+      Monatsübersicht &#8599;
+    </button>
+  </div>
+</div>
+</div>
+<p class="hint">Ihre Wunschzeit ist noch keine bestätigte Verfügbarkeit.</p>
+          </section>
+
+          <section class="step identity-step" data-step="1" hidden>
+       <h3 tabindex="-1">Ein Platz für Sie.</h3>
+       <div class="rg-message"><strong>Reservierung simulieren</strong><p>Prüfen Sie im nächsten Schritt Datum, Uhrzeit und Gästezahl. Es werden keine Kontaktdaten benötigt.</p><p>Diese Vorschau sendet keine Anfrage an die Taverna.</p></div>
+     </section>
+     <section class="step" data-step="2" hidden>
+            <h3 tabindex="-1">Alles bereit f&uuml;r Ihren Besuch.</h3>
+            <dl id="summary"></dl>
+            <p class="hint">Bitte prüfen Sie Ihre Angaben. Diese Vorschau übermittelt keine Reservierung.</p>
+          </section>
+
+          <div class="actions">
+            <button type="button" id="previous" class="secondary" hidden>
+              ← Zurück
+            </button>
+            <button type="submit" id="continue" class="primary">
+              Weiter →
+            </button>
+          </div>
+        </form>
+
+        <section id="confirmation" hidden>
+  <div class="golden-seal" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none">
+      <circle class="seal-inner" cx="60" cy="60" r="47"/>
+      <circle class="seal-ring" cx="60" cy="60" r="54"/>
+      <path class="seal-check" d="M38 60l15 15 30-34"/>
+    </svg>
+  </div>
+
+  <div class="golden-message">
+    <span class="eyebrow">TAVERNA VIKTORIA</span>
+    <h3 tabindex="-1">Vorfreude ist der sch&ouml;nste Genuss.</h3>
+    <p class="golden-subtitle">Ein besonderer Abend an der Havel.</p>
+  </div>
+
+  <div class="golden-finale">
+    <p id="golden-visit"></p>
+    <p class="golden-demo">Ihre Reservierungsvorschau ist abgeschlossen. Es wurde keine echte Reservierung &uuml;bermittelt.</p>
+    <button type="button" id="restart" class="primary">
+      Neue Vorschau
+    </button>
+  </div>
+</section>
+
+        <footer class="demo-notice">
+          Designvorschau · Keine echte Buchung
+        </footer>
+      </div>
+    </section>
+  </main>
+<dialog id="golden-calendar" class="liquid-calendar" aria-labelledby="calendar-month">
+  <div class="liquid-stage">
+    <div class="liquid-top">
+      <span>VIKTORIA · RESERVATION</span>
+      <button type="button" id="calendar-close" aria-label="Schließen">&#215;</button>
+    </div>
+    <p class="liquid-invitation">Wählen Sie Ihren besonderen Tag.</p>
+    <div class="liquid-month">
+      <button type="button" id="month-prev" aria-label="Vorheriger Monat">&#8249;</button>
+      <h2 id="calendar-month" aria-live="polite"></h2>
+      <button type="button" id="month-next" aria-label="Nächster Monat">&#8250;</button>
+    </div>
+    <div class="liquid-weekdays" aria-hidden="true">
+      <span>Mo</span><span>Di</span><span>Mi</span>
+      <span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+    </div>
+    <div id="calendar-days" class="liquid-days" role="group" aria-labelledby="calendar-month"></div>
+    <button type="button" id="calendar-today">Heute</button>
+  </div>
+</dialog>
+<dialog id="liquid-time" class="liquid-calendar"
+        aria-labelledby="time-title">
+  <div class="liquid-stage">
+    <div class="liquid-top">
+      <span>VIKTORIA · RESERVATION</span>
+      <button type="button" id="time-close"
+              aria-label="Schließen">×</button>
+    </div>
+
+    <h2 id="time-title" class="time-title">
+      Ihr besonderer Moment.
+    </h2>
+
+    <div class="time-wheels">
+      <div class="time-wheel" data-unit="hour">
+        <button type="button" data-delta="1"
+                aria-label="Eine Stunde später">⌃</button>
+        <span class="time-neighbor" data-neighbor="1"></span>
+        <input id="wheel-hour" type="text"
+               inputmode="numeric" maxlength="2"
+               aria-label="Stunden">
+        <span class="time-neighbor" data-neighbor="-1"></span>
+        <button type="button" data-delta="-1"
+                aria-label="Eine Stunde früher">⌄</button>
+        <small>Stunden</small>
+      </div>
+
+      <span class="time-colon" aria-hidden="true">:</span>
+
+      <div class="time-wheel" data-unit="minute">
+        <button type="button" data-delta="1"
+                aria-label="Eine Minute später">⌃</button>
+        <span class="time-neighbor" data-neighbor="1"></span>
+        <input id="wheel-minute" type="text"
+               inputmode="numeric" maxlength="2"
+               aria-label="Minuten">
+        <span class="time-neighbor" data-neighbor="-1"></span>
+        <button type="button" data-delta="-1"
+                aria-label="Eine Minute früher">⌄</button>
+        <small>Minuten</small>
+      </div>
+    </div>
+
+    <button type="button" id="time-apply">
+      Uhrzeit übernehmen
+    </button>
+  </div>
+</dialog>
+<div class="rg-foot" translate="no"><a href="./index.html">Start</a><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a><small>© 2026 Ramazi Galustian. All rights reserved.</small></div></body>
+</html>
